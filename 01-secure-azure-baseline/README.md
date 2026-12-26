@@ -8,6 +8,17 @@ Las directivas `CA01-Require-MFA-Admins` y `CA02-Block-Legacy-Auth` se desplegar
 
 ![Validación de Acceso condicional con What If](assets/01-conditional-access-whatif.png)
 
+## Validación real en registros de inicio de sesión (prueba positiva y negativa)
+
+Tras validar con **What If**, se deshabilitaron los valores predeterminados de seguridad (*Security Defaults*) y se pasó `CA01-Require-MFA-Admins` a estado **Activado**. Después se probaron dos inicios de sesión interactivos en ventana privada y se contrastó el resultado en **Registros de inicio de sesión**:
+
+* **`usr-admin-lab` (miembro de `grp-sc500-admins`):** Acceso condicional aplicado — `CA01-Require-MFA-Admins` exige MFA correctamente.
+* **`usr-reader-lab` (usuario estándar fuera de `grp-sc500-admins`):** Acceso condicional en estado *No aplicado*, confirmando que la directiva solo afecta a identidades privilegiadas.
+
+*(Se han ocultado la dirección IP pública y la ubicación por privacidad).*
+
+![Comparativa en registros de inicio de sesión: CA01-Require-MFA-Admins aplicada a usr-admin-lab y no aplicada a usr-reader-lab](assets/03-conditional-access-signin-log.png)
+
 
 ## Privileged Identity Management (PIM) y revisión de accesos
 
