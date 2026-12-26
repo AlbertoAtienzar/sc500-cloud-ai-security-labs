@@ -7,3 +7,10 @@ Se crearon identidades separadas por función (`usr-admin-lab`, `usr-reader-lab`
 Las directivas `CA01-Require-MFA-Admins` y `CA02-Block-Legacy-Auth` se desplegaron primero en modo *Solo informe (Report-only)* y se validaron con **What If** antes de activarlas:
 
 ![Validación de Acceso condicional con What If](assets/01-conditional-access-whatif.png)
+
+
+## Privileged Identity Management (PIM) y revisión de accesos
+
+El rol `Security Administrator` se asignó como **Elegible** (sin privilegios permanentes), exigiendo justificación y aprobación previa por parte de la cuenta administradora principal. Además, se configuró la revisión mensual `AR01-SC500-Admins-Monthly` sobre `grp-sc500-admins` con revocación automática si no hay respuesta.
+
+![Asignación elegible en PIM para Security Administrator](assets/02-pim-eligible-role.png)
