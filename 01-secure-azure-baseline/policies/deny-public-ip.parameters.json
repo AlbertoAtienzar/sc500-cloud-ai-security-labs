@@ -1,0 +1,10 @@
+{
+  "listOfResourceTypesNotAllowed": {
+    "value": [
+      "Microsoft.Network/publicIPAddresses"
+    ]
+  },
+  "effect": {
+    "value": "Deny"
+  }
+}
