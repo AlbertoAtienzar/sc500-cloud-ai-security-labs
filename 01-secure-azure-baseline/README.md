@@ -177,9 +177,10 @@ Dos detalles al desmontar:
 - Con **Purge Protection** activada, el Key Vault eliminado permanece 7 días en estado eliminado y su nombre no se puede reutilizar hasta que pase ese plazo.
 - Los usuarios, grupos, directivas de Acceso condicional, la configuración de PIM y la revisión de accesos viven en el tenant de Entra, no en el grupo de recursos, y hay que eliminarlos por separado.
 
-Coste total del laboratorio: **[completar: importe visto en Cost Management]**, con un presupuesto de alerta de 5 € configurado desde el principio.
+Coste total del laboratorio: **0,03 €** acumulados en el momento de la captura (`pe-stsc500-blob`: 0,02 €; zona DNS privada, disco de la VM, Key Vault y cuenta de almacenamiento: `< 0,01 €` cada uno; Azure tarda hasta 24 h en consolidar los últimos minutos de uso), cubiertos por los créditos gratuitos, con un presupuesto de alerta de 5 € configurado desde el principio.
 
 ![Coste total del laboratorio en Cost Management](assets/16-cost-analysis.png)
+
 
 ## Estructura del repositorio
 
