@@ -132,7 +132,7 @@ Se asignó sobre `rg-sc500-lab01` una directiva con efecto `Deny` (*Tipos de rec
 
 ![Creación de IP pública bloqueada por Azure Policy](assets/07-policy-deny-public-ip.png)
 
-La definición y los parámetros se exportaron a `policies/deny-public-ip.json` y `policies/deny-public-ip.parameters.json`, para que sean reproducibles. El grupo de recursos se protegió con un bloqueo `CanNotDelete` (`lock-sc500-no-delete`) hasta el desmontaje final:
+La definición y los parámetros se exportaron a [`deny-public-ip.json`](policies/deny-public-ip.json) y [`deny-public-ip.parameters.json`](policies/deny-public-ip.parameters.json), para que sean reproducibles. El grupo de recursos se protegió con un bloqueo `CanNotDelete` (`lock-sc500-no-delete`) hasta el desmontaje final:
 
 ![Bloqueo CanNotDelete en el grupo de recursos](assets/11-rg-lock-cannotdelete.png)
 
@@ -177,7 +177,9 @@ Dos detalles al desmontar:
 - Con **Purge Protection** activada, el Key Vault eliminado permanece 7 días en estado eliminado y su nombre no se puede reutilizar hasta que pase ese plazo.
 - Los usuarios, grupos, directivas de Acceso condicional, la configuración de PIM y la revisión de accesos viven en el tenant de Entra, no en el grupo de recursos, y hay que eliminarlos por separado.
 
-Coste total del laboratorio: **[completar: importe visto en Cost Management]**.
+Coste total del laboratorio: **[completar: importe visto en Cost Management]**, con un presupuesto de alerta de 5 € configurado desde el principio.
+
+![Coste total del laboratorio en Cost Management](assets/16-cost-analysis.png)
 
 ## Estructura del repositorio
 
@@ -185,5 +187,5 @@ Coste total del laboratorio: **[completar: importe visto en Cost Management]**.
 01-secure-azure-baseline/
 ├── README.md
 ├── assets/      capturas numeradas
-└── policies/    definición y parámetros de Azure Policy
+└── policies/    deny-public-ip.json y sus parámetros
 ```
