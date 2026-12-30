@@ -52,7 +52,7 @@ Las directivas `CA01-Require-MFA-Admins` y `CA02-Block-Legacy-Auth` se desplegar
 
 ![Validación de Acceso condicional con What If](assets/01-conditional-access-whatif.png)
 
-Después se deshabilitaron los valores predeterminados de seguridad (*Security Defaults*), porque no pueden convivir con Acceso condicional, y `CA01-Require-MFA-Admins` pasó a estado **Activado**. Estado final de `CA02-Block-Legacy-Auth`: **Después se deshabilitaron los valores predeterminados de seguridad (*Security Defaults*), porque no pueden convivir con Acceso condicional, y `CA01-Require-MFA-Admins` pasó a estado **Activado**. Estado final de `CA02-Block-Legacy-Auth`: se dejó en **Solo informe** porque no se disponía de un cliente de pruebas con autenticación heredada para validar el bloqueo real sin riesgo de falsos positivos.**.
+Después se deshabilitaron los valores predeterminados de seguridad (*Security Defaults*), porque no pueden convivir con Acceso condicional, y `CA01-Require-MFA-Admins` pasó a estado **Activado**. `CA02-Block-Legacy-Auth` se dejó en **Solo informe**, porque no se disponía de un cliente de pruebas con autenticación heredada para validar el bloqueo real sin riesgo de falsos positivos.
 
 **Validación en los registros de inicio de sesión** (ventana privada, dos usuarios):
 
