@@ -1,0 +1,56 @@
+{
+  "properties": {
+    "displayName": "Tipos de recursos no permitidos",
+    "policyType": "BuiltIn",
+    "mode": "All",
+    "description": "Permite restringir los tipos de recursos que se pueden implementar en el entorno. La limitación de los tipos de recursos puede reducir la complejidad y la superficie de ataques del entorno y, al mismo tiempo, facilitarle la administración de los costos. Los resultados de cumplimiento solo se muestran para los recursos no compatibles.",
+    "metadata": {
+      "version": "2.0.0",
+      "category": "General"
+    },
+    "version": "2.0.0",
+    "parameters": {
+      "listOfResourceTypesNotAllowed": {
+        "type": "Array",
+        "metadata": {
+          "description": "Lista de los tipos de recursos que no se pueden implementar.",
+          "displayName": "Tipos de recursos no permitidos",
+          "strongType": "resourceTypes"
+        }
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Efecto",
+          "description": "Habilitar o deshabilitar la ejecución de la directiva"
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "in": "[parameters('listOfResourceTypesNotAllowed')]"
+          },
+          {
+            "value": "[field('type')]",
+            "exists": true
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  },
+  "id": "/providers/Microsoft.Authorization/policyDefinitions/6c112d4e-5bc7-47ae-a041-ea2d9dccd749/versions/2.0.0",
+  "type": "Microsoft.Authorization/policyDefinitions/versions",
+  "name": "2.0.0"
+}
