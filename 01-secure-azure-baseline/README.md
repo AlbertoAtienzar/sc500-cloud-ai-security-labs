@@ -45,3 +45,16 @@ Se desplegó `kv-sc500-3012` en `North Europe` usando autorización **Azure RBAC
 * **Solución (mínimo privilegio):** se asignó únicamente el rol `Key Vault Crypto Service Encryption User` (`Usuario de cifrado del servicio de cifrado de Key Vault`) a la identidad administrada de `stsc500lab2612` en `kv-sc500-3012`, evitando conceder permisos amplios de administración.
 
 ![Error de autenticación RBAC al configurar CMK en Storage Account](assets/05a-cmk-rbac-error.png)
+
+## Cómputo privado, Managed Identity y gobierno
+
+Se desplegó `vm-sc500-lab01` (`Standard_B2ats_v2` en `Spain Central` por disponibilidad regional de la suscripción gratuita) sin IP pública ni puertos de entrada abiertos, con identidad administrada asignada por el sistema y el rol mínimo `Key Vault Secrets User` sobre `kv-sc500-3012`.
+
+Mediante `Run command` se obtuvo un token desde IMDS (`169.254.169.254`) y se leyó `sc500-demo-secret` sin credenciales almacenadas:
+
+![Lectura de secreto en Key Vault mediante Managed Identity](assets/06-vm-managed-identity-secret.png)
+
+Por último, se asignó una directiva **Azure Policy** con efecto `Deny` sobre `rg-sc500-lab01` (`Tipos de recursos no permitidos` para `Microsoft.Network/publicIPAddresses`, comprobada al bloquear `pip-test-blocked` con `RequestDisallowedByPolicy`) y un bloqueo de eliminación (`CanNotDelete`) antes de desmontar el laboratorio:
+
+![Bloqueo de creación de IP pública mediante Azure Policy](assets/07-policy-deny-public-ip.png)
+
