@@ -58,3 +58,38 @@ Por último, se asignó una directiva **Azure Policy** con efecto `Deny` sobre `
 
 ![Bloqueo de creación de IP pública mediante Azure Policy](assets/07-policy-deny-public-ip.png)
 
+
+## Evidencias adicionales de endurecimiento y pruebas
+
+### Activación JIT en PIM y revisión de accesos
+
+Se completó el ciclo real de activación de `Security Administrator` por `usr-admin-lab` con justificación y aprobación posterior del administrador principal, y se verificó la acción automática al cierre de `AR01-SC500-Admins-Monthly`:
+
+![Historial de auditoría de activación y aprobación en PIM](assets/14-pim-activation-history.png)
+
+![Configuración al finalizar de la revisión de accesos AR01-SC500-Admins-Monthly](assets/15-access-review-config.png)
+
+### Key Vault (RBAC, Soft Delete y Purge Protection)
+
+![Modelo de permisos Azure RBAC en Key Vault](assets/08a-kv-rbac.png)
+
+![Eliminación temporal y protección de purga en Key Vault](assets/08b-kv-properties.png)
+
+### Aislamiento de red, bloqueo público y resolución DNS privada
+
+Se verificó el NSG `nsg-sc500-app` (`DenyAllInBound`), la ausencia de IP pública en `vm-sc500-lab01`, el rechazo `HTTP 403` desde Internet frente a la resolución privada `10.0.2.4` desde la VM tras vincular `vnet-sc500-lab01-vnet` a `privatelink.blob.core.windows.net`:
+
+![Reglas de seguridad de nsg-sc500-app](assets/09-nsg-rules.png)
+
+![Configuración de red de vm-sc500-lab01 sin IP pública](assets/10-vm-no-public-ip.png)
+
+![Acceso HTTP 403 denegado desde Internet a stsc500lab2612](assets/12-storage-public-denied.png)
+
+![Resolución DNS privada desde vm-sc500-lab01 hacia 10.0.2.4](assets/13-vm-private-dns-nslookup.png)
+
+### Gobierno reproducible y bloqueo de eliminación
+
+La definición y los parámetros aplicados se exportaron en `policies/deny-public-ip.json` y `policies/deny-public-ip.parameters.json`, y se protegió `rg-sc500-lab01` con el bloqueo `CanNotDelete` (`lock-sc500-no-delete`) antes del desmontaje final:
+
+![Bloqueo CanNotDelete en rg-sc500-lab01](assets/11-rg-lock-cannotdelete.png)
+
