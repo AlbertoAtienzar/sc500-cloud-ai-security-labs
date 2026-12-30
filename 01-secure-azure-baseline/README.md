@@ -31,3 +31,17 @@ El rol `Security Administrator` se asignó como **Elegible** (sin privilegios pe
 Se desplegó la red virtual `vnet-sc500-lab01` (`10.0.0.0/16`) segmentada en `snet-app` (asociada a `nsg-sc500-app`) y `snet-pe`. La cuenta de almacenamiento `stsc500lab2612` se configuró con el acceso público deshabilitado y expuesta únicamente mediante el Private Endpoint `pe-stsc500-blob` integrado con su zona DNS privada (`privatelink.blob.core.windows.net`).
 
 ![Private Endpoint aprobado en cuenta de almacenamiento sin acceso público](assets/04-storage-private-endpoint.png)
+
+
+## Key Vault (RBAC, Soft Delete, Purge Protection) y cifrado CMK
+
+Se desplegó `kv-sc500-3012` en `North Europe` usando autorización **Azure RBAC** (en lugar de *Access Policies*), con **Soft Delete** (7 días) y **Purge Protection** habilitados. Además, se configuró el cifrado en reposo de `stsc500lab2612` con la clave administrada por el cliente `cmk-storage-sc500` y se creó el secreto `sc500-demo-secret` para consumirlo desde la VM sin contraseñas.
+
+![Cifrado CMK en Storage Account usando Azure Key Vault](assets/05-storage-cmk-keyvault.png)
+
+### Incidencias y resolución durante el despliegue
+
+* **Error de autenticación al vincular CMK en `stsc500lab2612`:** al guardar el cifrado con `cmk-storage-sc500`, Azure devolvió un fallo de autenticación contra `kv-sc500-3012` porque el almacén usa **Azure RBAC** y la identidad administrada de la cuenta de almacenamiento aún no tenía permisos sobre el plano de datos de claves.
+* **Solución (mínimo privilegio):** se asignó únicamente el rol `Key Vault Crypto Service Encryption User` (`Usuario de cifrado del servicio de cifrado de Key Vault`) a la identidad administrada de `stsc500lab2612` en `kv-sc500-3012`, evitando conceder permisos amplios de administración.
+
+![Error de autenticación RBAC al configurar CMK en Storage Account](assets/05a-cmk-rbac-error.png)
