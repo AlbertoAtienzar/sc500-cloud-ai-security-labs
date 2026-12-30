@@ -25,3 +25,9 @@ Tras validar con **What If**, se deshabilitaron los valores predeterminados de s
 El rol `Security Administrator` se asignó como **Elegible** (sin privilegios permanentes), exigiendo justificación y aprobación previa por parte de la cuenta administradora principal. Además, se configuró la revisión mensual `AR01-SC500-Admins-Monthly` sobre `grp-sc500-admins` con revocación automática si no hay respuesta.
 
 ![Asignación elegible en PIM para Security Administrator](assets/02-pim-eligible-role.png)
+
+## Red privada y almacenamiento seguro
+
+Se desplegó la red virtual `vnet-sc500-lab01` (`10.0.0.0/16`) segmentada en `snet-app` (asociada a `nsg-sc500-app`) y `snet-pe`. La cuenta de almacenamiento `stsc500lab2612` se configuró con el acceso público deshabilitado y expuesta únicamente mediante el Private Endpoint `pe-stsc500-blob` integrado con su zona DNS privada (`privatelink.blob.core.windows.net`).
+
+![Private Endpoint aprobado en cuenta de almacenamiento sin acceso público](assets/04-storage-private-endpoint.png)
