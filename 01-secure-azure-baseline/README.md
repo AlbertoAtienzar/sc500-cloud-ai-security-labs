@@ -105,7 +105,7 @@ La red virtual `vnet-sc500-lab01` (`10.0.0.0/16`) se segmentó en `snet-app`, as
 
 ![Modelo de permisos Azure RBAC](assets/08a-kv-rbac.png)
 
-![Soft Delete y Purge Protection](assets/08b-kv-properties.png.png)
+![Soft Delete y Purge Protection](assets/08b-kv-properties.png)
 
 El cifrado en reposo de `stsc500lab2612` usa la clave administrada por el cliente `cmk-storage-sc500`:
 
